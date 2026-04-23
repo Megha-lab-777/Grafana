@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Requests><Request id="1">
+   <Service></Service>
+   <Version></Version>
+   <Operation></Operation>
+   <SubOperation></SubOperation>
+   <Resources></Resources>
+   <ResourcesProcessingTime></ResourcesProcessingTime>
+   <LabelsProcessingTime></LabelsProcessingTime>
+   <Path>null</Path>
+   <QueryString></QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T18:11:21.223Z</StartTime>
+   <EndTime>2026-04-22T18:11:21.43Z</EndTime>
+   <TotalTime>207</TotalTime>
+   <RemoteAddr>103.178.129.11</RemoteAddr>
+   <RemoteHost>103.178.129.11</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>0</ResponseLength>
+   <ResponseContentType></ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+<Request id="2">
+   <Service></Service>
+   <Version></Version>
+   <Operation></Operation>
+   <SubOperation></SubOperation>
+   <Resources></Resources>
+   <ResourcesProcessingTime></ResourcesProcessingTime>
+   <LabelsProcessingTime></LabelsProcessingTime>
+   <Path>null</Path>
+   <QueryString></QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T18:14:27.184Z</StartTime>
+   <EndTime>2026-04-22T18:14:27.188Z</EndTime>
+   <TotalTime>4</TotalTime>
+   <RemoteAddr>103.178.129.11</RemoteAddr>
+   <RemoteHost>103.178.129.11</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>0</ResponseLength>
+   <ResponseContentType></ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+</Requests>

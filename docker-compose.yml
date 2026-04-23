@@ -1,0 +1,89 @@
+services:
+  geoserver:
+    build:
+      context: ./geoserver
+      dockerfile: Dockerfile
+    container_name: geoserver
+    environment:
+      CATALINA_OPTS: "-DGEOSERVER_DATA_DIR=/opt/geoserver_data -Djava.awt.headless=true"
+    volumes:
+      - ./geoserver/data_dir:/opt/geoserver_data
+      - ./geoserver/tomcat-logs:/usr/local/tomcat/logs
+    ports:
+      - "8090:8080"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      geoserver:
+        condition: service_started
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:2.9.0
+    container_name: loki
+    user: "0:0"
+    command: -config.file=/etc/loki/local-config.yaml
+    volumes:
+      - ./loki/loki-config.yaml:/etc/loki/local-config.yaml:ro
+      - loki_data:/tmp/loki
+    ports:
+      - "3100:3100"
+    restart: unless-stopped
+
+  promtail:
+    image: grafana/promtail:2.9.0
+    container_name: promtail
+    volumes:
+      - ./promtail/promtail-config.yaml:/etc/promtail/promtail-config.yaml:ro
+      - /var/log:/var/log:ro
+      - ./geoserver/data_dir/logs:/geoserver-logs:ro
+      - ./geoserver/tomcat-logs:/tomcat-logs:ro
+    command: -config.file=/etc/promtail/promtail-config.yaml
+    depends_on:
+      geoserver:
+        condition: service_started
+      loki:
+        condition: service_started
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    environment:
+      GF_SERVER_DOMAIN: "rottengrapes.tech"
+      GF_SERVER_ROOT_URL: "https://rottengrapes.tech/grafana/"
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+      GF_SECURITY_ADMIN_PASSWORD: "admin"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SECURITY_ALLOW_EMBEDDING: "true"
+      GF_FEATURE_TOGGLES_ENABLE: "publicDashboards"
+      GF_PATHS_PROVISIONING: "/etc/grafana/provisioning"
+      GF_DASHBOARDS_JSON_ENABLED: "true"
+      GF_DASHBOARDS_JSON_PATH: "/var/lib/grafana/dashboards"
+    volumes:
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:rw
+    ports:
+      - "3000:3000"
+    depends_on:
+      geoserver:
+        condition: service_started
+      prometheus:
+        condition: service_started
+      loki:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  prometheus_data:
+  loki_data:

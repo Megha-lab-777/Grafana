@@ -1,0 +1,81 @@
+server:
+  http_listen_port: 9081
+  grpc_listen_port: 0
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+positions:
+  filename: /tmp/positions-geoip.yaml
+
+scrape_configs:
+  - job_name: geoserver_audit_geo
+    static_configs:
+      - targets:
+          - geoserver
+        labels:
+          job: geoserver_audit_geo
+          __path__: /geoserver-logs/geoserver_audit*.log
+    pipeline_stages:
+      - multiline:
+          firstline: '(<\?xml version=".*"\s*\?>|<Requests><Request id=".*">|<Request id=".*">)'
+          max_wait_time: 3s
+      - regex:
+          expression: '(?s).*<Service>(?P<service>.*?)</Service>.*'
+      - regex:
+          expression: '(?s).*<Resources>(?P<layer>.*?)</Resources>.*'
+      - regex:
+          expression: '(?s).*<ResponseStatus>(?P<status>\d+)</ResponseStatus>.*'
+      - regex:
+          expression: '(?s).*<Failed>(?P<failed>true|false)</Failed>.*'
+      - regex:
+          expression: '(?s).*<RemoteAddr>(?P<remote_addr>.*?)</RemoteAddr>.*'
+      - template:
+          source: service
+          template: '{{ if .Value }}{{ .Value }}{{ else }}unknown{{ end }}'
+      - template:
+          source: status
+          template: '{{ if .Value }}{{ .Value }}{{ else }}unknown{{ end }}'
+      - template:
+          source: layer
+          template: '{{ if .Value }}{{ .Value }}{{ else }}unknown{{ end }}'
+      - template:
+          source: failed
+          template: '{{ if .Value }}{{ .Value }}{{ else }}unknown{{ end }}'
+      - template:
+          source: remote_addr
+          template: '{{ if .Value }}{{ .Value }}{{ else }}unknown{{ end }}'
+      - drop:
+          source: remote_addr
+          expression: '^(|unknown)$'
+      - drop:
+          source: remote_addr
+          expression: '^(127\.0\.0\.1|localhost|\[::1\]|\[0:0:0:0:0:0:0:1\]|::1)$'
+      - drop:
+          source: remote_addr
+          expression: '^(10\..*|192\.168\..*|172\.(1[6-9]|2[0-9]|3[0-1])\..*)$'
+      - geoip:
+          db: /etc/promtail/geoip/GeoLite2-City.mmdb
+          db_type: city
+          source: remote_addr
+      - labels:
+          remote_addr:
+          service:
+          layer:
+          status:
+          failed:
+          city: geoip_city_name
+          country: geoip_country_name
+          latitude: geoip_location_latitude
+          longitude: geoip_location_longitude
+      - pack:
+          labels:
+            - remote_addr
+            - service
+            - layer
+            - status
+            - failed
+            - city
+            - country
+            - latitude
+            - longitude

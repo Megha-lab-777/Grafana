@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Requests><Request id="1">
+   <Service></Service>
+   <Version></Version>
+   <Operation></Operation>
+   <SubOperation></SubOperation>
+   <Resources></Resources>
+   <ResourcesProcessingTime></ResourcesProcessingTime>
+   <LabelsProcessingTime></LabelsProcessingTime>
+   <Path>null</Path>
+   <QueryString></QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T17:18:22.374Z</StartTime>
+   <EndTime>2026-04-22T17:18:22.529Z</EndTime>
+   <TotalTime>155</TotalTime>
+   <RemoteAddr>106.193.251.135</RemoteAddr>
+   <RemoteHost>106.193.251.135</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>0</ResponseLength>
+   <ResponseContentType></ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+<Request id="2">
+   <Service></Service>
+   <Version></Version>
+   <Operation></Operation>
+   <SubOperation></SubOperation>
+   <Resources></Resources>
+   <ResourcesProcessingTime></ResourcesProcessingTime>
+   <LabelsProcessingTime></LabelsProcessingTime>
+   <Path>/index.html</Path>
+   <QueryString></QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T17:18:22.629Z</StartTime>
+   <EndTime>2026-04-22T17:18:22.93Z</EndTime>
+   <TotalTime>301</TotalTime>
+   <RemoteAddr>106.193.251.135</RemoteAddr>
+   <RemoteHost>106.193.251.135</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>697</ResponseLength>
+   <ResponseContentType>text/html;charset=UTF-8</ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+<Request id="3">
+   <Service>WMS</Service>
+   <Version>1.3.0</Version>
+   <Operation>GetMap</Operation>
+   <SubOperation></SubOperation>
+   <Resources>ne:countries, ne:disputed_areas, ne:coastlines, ne:boundary_lines, ne:populated_places</Resources>
+   <ResourcesProcessingTime></ResourcesProcessingTime>
+   <LabelsProcessingTime></LabelsProcessingTime>
+   <Path>/ne/wms</Path>
+   <QueryString>service=WMS&amp;version=1.1.0&amp;request=GetMap&amp;layers=ne:world&amp;bbox=-180.0,-90.0,180.0,90.0&amp;width=768&amp;height=384&amp;srs=EPSG:4326&amp;styles=&amp;format=application/openlayers</QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T17:20:01.666Z</StartTime>
+   <EndTime>2026-04-22T17:20:06.147Z</EndTime>
+   <TotalTime>4,481</TotalTime>
+   <RemoteAddr>106.193.251.135</RemoteAddr>
+   <RemoteHost>106.193.251.135</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>8561</ResponseLength>
+   <ResponseContentType>text/html; subtype=openlayers3</ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+<Request id="4">
+   <Service>WMS</Service>
+   <Version>1.3.0</Version>
+   <Operation>GetMap</Operation>
+   <SubOperation></SubOperation>
+   <Resources>ne:countries, ne:disputed_areas, ne:coastlines, ne:boundary_lines, ne:populated_places</Resources>
+   <ResourcesProcessingTime></ResourcesProcessingTime>
+   <LabelsProcessingTime></LabelsProcessingTime>
+   <Path>/ne/wms</Path>
+   <QueryString>service=WMS&amp;version=1.1.0&amp;request=GetMap&amp;layers=ne:world&amp;bbox=-180.0,-90.0,180.0,90.0&amp;width=768&amp;height=384&amp;srs=EPSG:4326&amp;styles=&amp;format=application/openlayers</QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T17:20:04.324Z</StartTime>
+   <EndTime>2026-04-22T17:20:06.153Z</EndTime>
+   <TotalTime>1,829</TotalTime>
+   <RemoteAddr>106.193.251.135</RemoteAddr>
+   <RemoteHost>106.193.251.135</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>8561</ResponseLength>
+   <ResponseContentType>text/html; subtype=openlayers3</ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+<Request id="5">
+   <Service></Service>
+   <Version></Version>
+   <Operation></Operation>
+   <SubOperation></SubOperation>
+   <Resources></Resources>
+   <ResourcesProcessingTime></ResourcesProcessingTime>
+   <LabelsProcessingTime></LabelsProcessingTime>
+   <Path>/openlayers3/ol.css</Path>
+   <QueryString></QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T17:20:06.435Z</StartTime>
+   <EndTime>2026-04-22T17:20:06.46Z</EndTime>
+   <TotalTime>25</TotalTime>
+   <RemoteAddr>106.193.251.135</RemoteAddr>
+   <RemoteHost>106.193.251.135</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>3554</ResponseLength>
+   <ResponseContentType>text/css;charset=UTF-8</ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+<Request id="7">
+   <Service></Service>
+   <Version></Version>
+   <Operation></Operation>
+   <SubOperation></SubOperation>
+   <Resources></Resources>
+   <ResourcesProcessingTime></ResourcesProcessingTime>
+   <LabelsProcessingTime></LabelsProcessingTime>
+   <Path>/webresources/wms/OpenLayers3Map.js</Path>
+   <QueryString></QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T17:20:06.663Z</StartTime>
+   <EndTime>2026-04-22T17:20:06.74Z</EndTime>
+   <TotalTime>77</TotalTime>
+   <RemoteAddr>106.193.251.135</RemoteAddr>
+   <RemoteHost>106.193.251.135</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>8484</ResponseLength>
+   <ResponseContentType>text/javascript;charset=UTF-8</ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+<Request id="6">
+   <Service></Service>
+   <Version></Version>
+   <Operation></Operation>
+   <SubOperation></SubOperation>
+   <Resources></Resources>
+   <ResourcesProcessingTime></ResourcesProcessingTime>
+   <LabelsProcessingTime></LabelsProcessingTime>
+   <Path>/openlayers3/ol.js</Path>
+   <QueryString></QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T17:20:06.624Z</StartTime>
+   <EndTime>2026-04-22T17:20:06.746Z</EndTime>
+   <TotalTime>122</TotalTime>
+   <RemoteAddr>106.193.251.135</RemoteAddr>
+   <RemoteHost>106.193.251.135</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>492313</ResponseLength>
+   <ResponseContentType>text/javascript;charset=UTF-8</ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+<Request id="11">
+   <Service>WMS</Service>
+   <Version>1.1.1</Version>
+   <Operation>GetMap</Operation>
+   <SubOperation></SubOperation>
+   <Resources>ne:countries, ne:disputed_areas, ne:coastlines, ne:boundary_lines, ne:populated_places</Resources>
+   <ResourcesProcessingTime>396, 103, 206, 94, 403</ResourcesProcessingTime>
+   <LabelsProcessingTime>1,497</LabelsProcessingTime>
+   <Path>/ne/wms</Path>
+   <QueryString>SERVICE=WMS&amp;VERSION=1.1.1&amp;REQUEST=GetMap&amp;FORMAT=image/png&amp;TRANSPARENT=true&amp;STYLES&amp;LAYERS=ne:world&amp;EXCEPTIONS=application/vnd.ogc.se_inimage&amp;SRS=EPSG:4326&amp;WIDTH=768&amp;HEIGHT=384&amp;BBOX=-53.90954590209961,-24.33435058959961,-45.47277831665039,-20.11633300415039</QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T17:20:13.633Z</StartTime>
+   <EndTime>2026-04-22T17:20:18.025Z</EndTime>
+   <TotalTime>4,392</TotalTime>
+   <RemoteAddr>106.193.251.135</RemoteAddr>
+   <RemoteHost>106.193.251.135</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>20880</ResponseLength>
+   <ResponseContentType>image/png</ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+<Request id="10">
+   <Service>WMS</Service>
+   <Version>1.1.1</Version>
+   <Operation>GetMap</Operation>
+   <SubOperation></SubOperation>
+   <Resources>ne:countries, ne:disputed_areas, ne:coastlines, ne:boundary_lines, ne:populated_places</Resources>
+   <ResourcesProcessingTime>309, 101, 296, 300, 1004</ResourcesProcessingTime>
+   <LabelsProcessingTime>2,707</LabelsProcessingTime>
+   <Path>/ne/wms</Path>
+   <QueryString>SERVICE=WMS&amp;VERSION=1.1.1&amp;REQUEST=GetMap&amp;FORMAT=image/png&amp;TRANSPARENT=true&amp;STYLES&amp;LAYERS=ne:world&amp;EXCEPTIONS=application/vnd.ogc.se_inimage&amp;SRS=EPSG:4326&amp;WIDTH=768&amp;HEIGHT=384&amp;BBOX=-65.78466798339844,-28.694824233398435,-32.037597641601565,-11.822753891601563</QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T17:20:12.833Z</StartTime>
+   <EndTime>2026-04-22T17:20:18.92Z</EndTime>
+   <TotalTime>6,087</TotalTime>
+   <RemoteAddr>106.193.251.135</RemoteAddr>
+   <RemoteHost>106.193.251.135</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>96561</ResponseLength>
+   <ResponseContentType>image/png</ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+<Request id="9">
+   <Service>WMS</Service>
+   <Version>1.1.1</Version>
+   <Operation>GetMap</Operation>
+   <SubOperation></SubOperation>
+   <Resources>ne:countries, ne:disputed_areas, ne:coastlines, ne:boundary_lines, ne:populated_places</Resources>
+   <ResourcesProcessingTime>599, 212, 399, 1092, 1005</ResourcesProcessingTime>
+   <LabelsProcessingTime>5,296</LabelsProcessingTime>
+   <Path>/ne/wms</Path>
+   <QueryString>SERVICE=WMS&amp;VERSION=1.1.1&amp;REQUEST=GetMap&amp;FORMAT=image/png&amp;TRANSPARENT=true&amp;STYLES&amp;LAYERS=ne:world&amp;EXCEPTIONS=application/vnd.ogc.se_inimage&amp;SRS=EPSG:4326&amp;WIDTH=768&amp;HEIGHT=384&amp;BBOX=-116.71289068359376,-44.29101568359375,18.275390683593756,23.19726568359375</QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T17:20:11.625Z</StartTime>
+   <EndTime>2026-04-22T17:20:21.327Z</EndTime>
+   <TotalTime>9,702</TotalTime>
+   <RemoteAddr>106.193.251.135</RemoteAddr>
+   <RemoteHost>106.193.251.135</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>128814</ResponseLength>
+   <ResponseContentType>image/png</ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+<Request id="8">
+   <Service>WMS</Service>
+   <Version>1.1.1</Version>
+   <Operation>GetMap</Operation>
+   <SubOperation></SubOperation>
+   <Resources>ne:countries, ne:disputed_areas, ne:coastlines, ne:boundary_lines, ne:populated_places</Resources>
+   <ResourcesProcessingTime>3105, 105, 2294, 1503, 298</ResourcesProcessingTime>
+   <LabelsProcessingTime>6,505</LabelsProcessingTime>
+   <Path>/ne/wms</Path>
+   <QueryString>SERVICE=WMS&amp;VERSION=1.1.1&amp;REQUEST=GetMap&amp;FORMAT=image/png&amp;TRANSPARENT=true&amp;STYLES&amp;LAYERS=ne:world&amp;EXCEPTIONS=application/vnd.ogc.se_inimage&amp;SRS=EPSG:4326&amp;WIDTH=768&amp;HEIGHT=384&amp;BBOX=-269.976562734375,-134.976562734375,269.976562734375,134.976562734375</QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T17:20:07.494Z</StartTime>
+   <EndTime>2026-04-22T17:20:22.122Z</EndTime>
+   <TotalTime>14,628</TotalTime>
+   <RemoteAddr>106.193.251.135</RemoteAddr>
+   <RemoteHost>106.193.251.135</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>107136</ResponseLength>
+   <ResponseContentType>image/png</ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+<Request id="12">
+   <Service></Service>
+   <Version></Version>
+   <Operation></Operation>
+   <SubOperation></SubOperation>
+   <Resources></Resources>
+   <ResourcesProcessingTime></ResourcesProcessingTime>
+   <LabelsProcessingTime></LabelsProcessingTime>
+   <Path>null</Path>
+   <QueryString></QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T17:41:29.938Z</StartTime>
+   <EndTime>2026-04-22T17:41:29.947Z</EndTime>
+   <TotalTime>9</TotalTime>
+   <RemoteAddr>103.178.129.11</RemoteAddr>
+   <RemoteHost>103.178.129.11</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>200</ResponseStatus>
+   <ResponseLength>0</ResponseLength>
+   <ResponseContentType></ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+<Request id="13">
+   <Service></Service>
+   <Version></Version>
+   <Operation></Operation>
+   <SubOperation></SubOperation>
+   <Resources></Resources>
+   <ResourcesProcessingTime></ResourcesProcessingTime>
+   <LabelsProcessingTime></LabelsProcessingTime>
+   <Path>/index.html</Path>
+   <QueryString></QueryString>
+   <Body>
+   
+   </Body>
+   <HttpMethod>GET</HttpMethod>
+   <StartTime>2026-04-22T17:41:30.047Z</StartTime>
+   <EndTime>2026-04-22T17:41:30.052Z</EndTime>
+   <TotalTime>5</TotalTime>
+   <RemoteAddr>103.178.129.11</RemoteAddr>
+   <RemoteHost>103.178.129.11</RemoteHost>
+   <Host>geoserver.rottengrapes.tech</Host>
+   <RemoteUser>anonymous</RemoteUser>
+   <ResponseStatus>304</ResponseStatus>
+   <ResponseLength>0</ResponseLength>
+   <ResponseContentType></ResponseContentType>
+   <CacheResult></CacheResult>
+   <MissReason></MissReason>
+   <Failed>false</Failed>
+</Request>
+</Requests>

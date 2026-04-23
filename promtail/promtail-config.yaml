@@ -1,0 +1,69 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+positions:
+  filename: /tmp/positions.yaml
+
+scrape_configs:
+  - job_name: geoserver_standard
+    static_configs:
+      - targets:
+          - geoserver
+        labels:
+          job: geoserver
+          __path__: /geoserver-logs/geoserver.log
+
+  - job_name: geoserver_access
+    static_configs:
+      - targets:
+          - geoserver
+        labels:
+          job: geoserver_access
+          __path__: /tomcat-logs/localhost_access_log*.txt
+    pipeline_stages:
+      - regex:
+          expression: '^(?P<remote_addr>\S+) \S+ \S+ \[[^\]]+\] "(?P<method>\S+) (?P<path>\S+)(?: \S+)?" (?P<status>\d{3}) (?P<bytes>\S+)'
+      - labels:
+          method:
+          status:
+
+  - job_name: geoserver_audit
+    static_configs:
+      - targets:
+          - geoserver
+        labels:
+          job: geoserver_audit
+          __path__: /geoserver-logs/geoserver_audit*.log
+    pipeline_stages:
+      - multiline:
+          firstline: '(<\?xml version=".*"\s*\?>|<Requests><Request id=".*">|<Request id=".*">)'
+          max_wait_time: 3s
+      - regex:
+          expression: '(?s).*<Service>(?P<service>.*?)</Service>.*'
+      - regex:
+          expression: '(?s).*<ResponseStatus>(?P<status>\d+)</ResponseStatus>.*'
+      - regex:
+          expression: '(?s).*<Failed>(?P<failed>true|false)</Failed>.*'
+      - regex:
+          expression: '(?s)<Service>(?P<service>.*?)</Service>.*<Resources>(?P<layer>[a-zA-Z0-9_-]+:[a-zA-Z0-9_-]+)</Resources>.*<ResponseStatus>(?P<status>\d+)</ResponseStatus>'      
+      - template:
+          source: service
+          template: '{{ if .Value }}{{ .Value }}{{ else }}unknown{{ end }}'
+      - template:
+          source: status
+          template: '{{ if .Value }}{{ .Value }}{{ else }}unknown{{ end }}'
+      - template:
+          source: layer
+          template: '{{ if .Value }}{{ .Value }}{{ else }}unknown{{ end }}'
+      - template:
+          source: failed
+          template: '{{ if .Value }}{{ .Value }}{{ else }}unknown{{ end }}'
+      - labels:
+          service:
+          layer:
+          status:
+          failed:

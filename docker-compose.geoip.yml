@@ -1,0 +1,12 @@
+services:
+  promtail_geoip:
+    image: grafana/promtail:2.9.0
+    container_name: promtail_geoip
+    volumes:
+      - ./promtail/promtail-config-geoip.yaml:/etc/promtail/promtail-config-geoip.yaml:ro
+      - ./promtail/geoip:/etc/promtail/geoip:ro
+      - ./geoserver/data_dir/logs:/geoserver-logs:ro
+    command: -config.file=/etc/promtail/promtail-config-geoip.yaml
+    depends_on:
+      - geoserver
+      - loki
